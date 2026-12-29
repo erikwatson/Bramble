@@ -165,6 +165,8 @@ This example uses the core game, input and graphics APIs.
 ## Input
 
 Keyboard state is available directly through `input.keyboard`.
+Click or tab to the canvas to keep the arrow keys and space from scrolling the page.
+Keyboard state is still tracked when focus moves elsewhere.
 
 Each key exposes four states:
 
