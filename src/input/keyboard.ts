@@ -41,14 +41,12 @@ function getKey(event: KeyboardEvent, keys: KeyboardState): Key {
 function preventDefaultArrows(event: KeyboardEvent) {
   const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ']
 
-  if (keys.includes(event.key)) {
+  if (event.target === event.currentTarget && keys.includes(event.key)) {
     event.preventDefault()
   }
 }
 
 function down(event: KeyboardEvent) {
-  preventDefaultArrows(event)
-
   const key = getKey(event, keys)
 
   if (!key.pressed) {
@@ -79,7 +77,13 @@ function update() {
 
 function create(canvas: HTMLCanvasElement): Keyboard {
   const start = () => {
-    // keyboard events
+    // Only prevent scrolling while the canvas has focus.
+    if (!canvas.hasAttribute('tabindex')) {
+      canvas.tabIndex = 0
+    }
+    canvas.addEventListener('keydown', preventDefaultArrows)
+
+    // Keep tracking key releases even if focus changes while a key is held.
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
   }
