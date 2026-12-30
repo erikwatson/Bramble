@@ -1,16 +1,10 @@
-// TODO: Handle Arrays
 function deepClone(obj: Object): Object {
-  const result = {}
+  const result = Array.isArray(obj) ? new Array(obj.length) : {}
 
   Object.keys(obj).forEach(key => {
-    switch (typeof obj[key]) {
-      case 'object':
-        result[key] = deepClone(obj[key])
-        break
-
-      default:
-        result[key] = obj[key]
-    }
+    const value = obj[key]
+    result[key] =
+      value !== null && typeof value === 'object' ? deepClone(value) : value
   })
 
   return result
